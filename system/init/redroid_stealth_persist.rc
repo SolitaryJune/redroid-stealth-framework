@@ -1,0 +1,9 @@
+on post-fs-data
+    setprop persist.logd.size 4M
+    setprop persist.logd.size.main 4M
+    setprop persist.logd.size.system 4M
+    setprop persist.logd.size.crash 4M
+    exec -- /vendor/bin/redroid_citic_boot.sh post-fs-data
+
+on property:sys.boot_completed=1
+    exec -- /vendor/bin/redroid_citic_boot.sh boot
